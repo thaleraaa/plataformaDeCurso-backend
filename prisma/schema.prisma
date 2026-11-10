@@ -24,4 +24,18 @@ model Usuario {
   email String @unique
   senha String
   role BaseRole
+  aulas Aula[]
+}
+
+model Aula {
+  id          String   @id @default(uuid())
+  titulo      String
+  descricao   String
+  conteudo    String
+  professorId String
+  professor   Usuario  @relation(fields: [professorId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([professorId])
 }

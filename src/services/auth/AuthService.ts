@@ -5,13 +5,15 @@ import { sign } from "jsonwebtoken";
 
 class AuthService {
     async execute({email, senha}:AuthRequest) {
-        if(!email || !senha) {
+        const emailNormalizado = email?.trim().toLowerCase();
+
+        if(!emailNormalizado || !senha) {
             throw new Error ("Dados faltandos");
         }
 
         const emailExiste = await prismaClient.usuario.findFirst({
             where: {
-                email: email
+                email: emailNormalizado
             }
         });
 
